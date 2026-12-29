@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سوقنا - Souqna</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,Tahoma}
+body{margin:0;background:#FFF7ED;color:#111}
+header{background:#111;color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center}
+header b{font-size:22px}
+header b span{color:#FF7A00}
+.hero{padding:32px 16px;text-align:center}
+.hero h1{font-size:32px;margin:10px 0}
+.hero p{color:#555}
+.search{margin:20px auto;max-width:500px;display:flex;gap:8px}
+.search input{flex:1;padding:14px;border-radius:12px;border:1px solid #ddd}
+.search button{background:#FF7A00;color:#fff;border:0;padding:14px 20px;border-radius:12px;font-weight:bold}
+.cats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 16px}
+.cats div{background:#fff;border:1px solid #eee;padding:12px 18px;border-radius:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}
+.card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #eee}
+.card img{width:100%;height:140px;object-fit:cover}
+.card div{padding:12px}
+.price{color:#FF7A00;font-weight:bold}
+.btn{display:block;text-align:center;background:#111;color:#fff;padding:12px;border-radius:12px;text-decoration:none;margin-top:10px}
+footer{text-align:center;padding:20px;color:#888}
+</style>
+</head>
+<body>
+<header><b>سوقنا <span>Souqna</span></b><a href="#" style="color:#fff;text-decoration:none">سجل دخول</a></header>
+<div class="hero">
+<h1>كل اللي تحتاجه، في مكان واحد 🛍️</h1>
+<p>تسوق من متاجر الدمام والشرقية - توصيل سريع ودفع آمن</p>
+<div class="search"><input placeholder="دور على منتج... جوال، عباية، قهوة"><button>بحث</button></div>
+</div>
+<div class="cats"><div>📱 جوالات</div><div>👗 أزياء</div><div>🏠 بيت</div><div>☕ قهوة</div><div>💄 تجميل</div></div>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"><div><b>جوال ذكي</b><p>جديد ومضمون</p><div class="price">1,899 ر.س</div><a class="btn" href="#">أضف للسلة</a></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"><div><b>ساعة أنيقة</b><p>جودة عالية</p><div class="price">349 ر.س</div><a class="btn" href="#">أضف للسلة</a></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"><div><b>حذاء رياضي</b><p>مريح وأصلي</p><div class="price">279 ر.س</div><a class="btn" href="#">أضف للسلة</a></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600"><div><b>قهوة مختصة</b><p>طازجة يوميا</p><div class="price">89 ر.س</div><a class="btn" href="#">أضف للسلة</a></div></div>
+</div>
+<footer>© 2026 سوقنا - Souqna | صنع بحب في الدمام</footer>
+</body>
+</html> 
