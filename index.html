@@ -29,7 +29,7 @@ footer{text-align:center;padding:18px;color:#888!important;font-size:12px;line-h
 
 <div id="chatBox"><div class="sheet"><h3>💬 محادثة مع إدارة سوقنا</h3><input id="chatName" placeholder="اسم متجرك" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd"><div id="chatMsgs"></div><input id="chatText" placeholder="اكتب رسالتك..." style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd"><button class="btn btn2" onclick="sendChat()">إرسال 📩</button><button class="btn" style="background:#eee!important;color:#111!important" onclick="closeChat()">إغلاق</button></div></div>
 
-<div id="cartBox"><div class="sheet"><h3>سلة التسوق 🛒</h3><div id="items"></div><p>المجموع: <b id="total">0</b> ر.س</p><button class="btn btn2" onclick="checkout()">نسخ الطلب 📋</button><button class="btn" style="background:#eee!important;color:#111!important" onclick="closeCart()">إغلاق</button></div></div>
+<div id="cartBox"><div class="sheet"><h3>سلة التسوق 🛒</h3><div id="items"></div><p>المجموع: <b id="total">0</b> ر.س</p><button class="btn btn2" onclick="checkout()">إتمام الطلب - إرسال للتاجر واتساب 📩</button><button class="btn" style="background:#ff4444!important" onclick="clearCart()">🗑️ حذف كل السلة</button><button class="btn" style="background:#eee!important;color:#111!important" onclick="closeCart()">إغلاق</button></div></div>
 <footer>© 2026 سوقنا Souqna 🇸🇦 | منصة وسيطة فقط</footer>
 
 <script type="module">
@@ -43,15 +43,22 @@ window.submitSeller=()=>{let n=document.getElementById("sName").value;if(!n)retu
 </script>
 <script>
 const CATS=["الكل","أزياء","تجميل","جوالات","إلكترونيات","البيت","قهوة وأكل","عطور","ساعات","أطفال","رياضة"];
-let P=[{name:"عباية فاخرة سوداء",cat:"أزياء",city:"الرياض",price:289,old:450,store:"متجر لمسة ✅ موثق",img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600"},{name:"عطر عود ملكي",cat:"عطور",city:"جدة",price:199,old:320,store:"عود الريان ✅ موثق",img:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=600"},{name:"ساعة ذكية",cat:"إلكترونيات",city:"الرياض",price:449,old:650,store:"تك زون ✅ موثق",img:"https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600"},{name:"قهوة مختصة 1 كيلو",cat:"قهوة وأكل",city:"المدينة",price:89,old:120,store:"محمصة المدينة ✅ موثق",img:"https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600"}];
+let P=[
+{name:"عباية فاخرة سوداء",cat:"أزياء",city:"الرياض",price:289,old:450,store:"متجر لمسة ✅ موثق",wa:"966500000000",img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600"},
+{name:"عطر عود ملكي",cat:"عطور",city:"جدة",price:199,old:320,store:"عود الريان ✅ موثق",wa:"966500000000",img:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=600"},
+{name:"ساعة ذكية",cat:"إلكترونيات",city:"الرياض",price:449,old:650,store:"تك زون ✅ موثق",wa:"966500000000",img:"https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600"},
+{name:"قهوة مختصة 1 كيلو",cat:"قهوة وأكل",city:"المدينة",price:89,old:120,store:"محمصة المدينة ✅ موثق",wa:"966500000000",img:"https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600"}
+];
 let cur="الكل",cart=[];
 document.getElementById("cats").innerHTML=CATS.map(c=>`<button class="${c==='الكل'?'on':''}" onclick="setCat(this,'${c}')">${c}</button>`).join("");
 function setCat(b,c){cur=c;document.querySelectorAll(".cats button").forEach(x=>x.classList.remove("on"));b.classList.add("on");render()}
 function render(){let q=document.getElementById("q").value||"",city=document.getElementById("city").value,pr=document.getElementById("price").value;let list=P.filter(p=>(cur==="الكل"||p.cat===cur)&&(!city||p.city===city)&&p.name.includes(q));if(pr){let[a,b]=pr.split("-").map(Number);list=list.filter(p=>p.price>=a&&p.price<=b)}document.getElementById("grid").innerHTML=list.map(p=>`<div class="card"><img src="${p.img}"><div><div class="tag">${p.cat} • ${p.city} • ${p.store}</div><b>${p.name}</b><div><span class="price">${p.price} ر.س</span> <span class="old">${p.old} ر.س</span></div><button class="btn" onclick="add(${P.indexOf(p)})">أضف للسلة 🛒</button></div></div>`).join("")}
 function add(i){cart.push(P[i]);document.getElementById("count").innerText=cart.length;alert("تمت الإضافة ✅")}
-function openCart(){document.getElementById("cartBox").style.display="block";let t=0;document.getElementById("items").innerHTML=cart.map(p=>{t+=p.price;return `<div class="item"><span>${p.name} - ${p.store}</span><b>${p.price} ر.س</b></div>`}).join("")||"السلة فاضية";document.getElementById("total").innerText=t}
+function openCart(){document.getElementById("cartBox").style.display="block";let t=0;document.getElementById("items").innerHTML=cart.map((p,i)=>{t+=p.price;return `<div class="item"><span>${p.name} - ${p.store}</span><span><b>${p.price} ر.س</b> <button onclick="delItem(${i})" style="background:#ff4444;color:#fff;border:0;padding:4px 8px;border-radius:8px;cursor:pointer">❌ حذف</button></span></div>`}).join("")||"السلة فاضية";document.getElementById("total").innerText=t}
+function delItem(i){cart.splice(i,1);document.getElementById("count").innerText=cart.length;openCart()}
+function clearCart(){cart=[];document.getElementById("count").innerText=0;openCart()}
 function closeCart(){document.getElementById("cartBox").style.display="none"}
-function checkout(){if(!cart.length)return alert("السلة فاضية");navigator.clipboard.writeText("طلب من سوقنا:\n"+cart.map(p=>"- "+p.name).join("\n"));alert("تم نسخ طلبك ✅");cart=[];document.getElementById("count").innerText=0;closeCart()}
+function checkout(){if(!cart.length)return alert("السلة فاضية");let p=cart[0];let txt="طلب جديد من سوقنا 🛒\n"+cart.map(x=>"- "+x.name+" | "+x.price+" ر.س").join("\n")+"\nالمجموع: "+cart.reduce((a,x)=>a+x.price,0)+" ر.س";if(!p.wa||p.wa==="966500000000")return alert("هذا المتجر ما حط رقمه للحين");window.open("https://wa.me/"+p.wa+"?text="+encodeURIComponent(txt));cart=[];document.getElementById("count").innerText=0;closeCart()}
 function openSeller(){document.getElementById("sellerModal").style.display="block";document.getElementById("step1").style.display="block";document.getElementById("step2").style.display="none"}
 function closeSeller(){document.getElementById("sellerModal").style.display="none"}
 function goStep2(){if(!document.getElementById("agree").checked)return alert("لازم توافق على الشروط أول ✅");document.getElementById("step1").style.display="none";document.getElementById("step2").style.display="block"}
