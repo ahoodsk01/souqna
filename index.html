@@ -1,46 +1,80 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سوقنا - Souqna</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سوقنا | Souqna - تسوق من كل السعودية</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui,Tahoma}
-body{margin:0;background:#FFF7ED;color:#111}
-header{background:#111;color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center}
-header b{font-size:22px}
-header b span{color:#FF7A00}
-.hero{padding:32px 16px;text-align:center}
-.hero h1{font-size:32px;margin:10px 0}
-.hero p{color:#555}
-.search{margin:20px auto;max-width:500px;display:flex;gap:8px}
-.search input{flex:1;padding:14px;border-radius:12px;border:1px solid #ddd}
-.search button{background:#FF7A00;color:#fff;border:0;padding:14px 20px;border-radius:12px;font-weight:bold}
-.cats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 16px}
-.cats div{background:#fff;border:1px solid #eee;padding:12px 18px;border-radius:20px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}
-.card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #eee}
-.card img{width:100%;height:140px;object-fit:cover}
-.card div{padding:12px}
-.price{color:#FF7A00;font-weight:bold}
-.btn{display:block;text-align:center;background:#111;color:#fff;padding:12px;border-radius:12px;text-decoration:none;margin-top:10px}
-footer{text-align:center;padding:20px;color:#888}
+*{box-sizing:border-box;font-family:system-ui,Tahoma}body{margin:0;background:#FFF8F0;color:#111}
+header{background:#111;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header b{font-size:22px}header b span{color:#FF7A00}.cartBtn{background:#FF7A00;color:#fff;border:0;padding:10px 16px;border-radius:20px;font-weight:bold;cursor:pointer}
+.hero{padding:28px 16px;text-align:center;background:linear-gradient(135deg,#111,#333);color:#fff}
+.hero h1{font-size:30px;margin:8px 0}.hero p{color:#ddd}
+.filters{padding:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;position:sticky;top:58px;background:#FFF8F0;z-index:9}
+.filters select,.filters input{padding:12px;border-radius:12px;border:1px solid #ddd;background:#fff;flex:1;min-width:140px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 12px;scrollbar-width:none}
+.cats button{white-space:nowrap;border:1px solid #eee;background:#fff;padding:10px 16px;border-radius:20px;cursor:pointer}.cats button.on{background:#111;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 16px}@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #eee;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.card img{width:100%;height:150px;object-fit:cover}.card div{padding:12px}.tag{font-size:12px;color:#888}.price{color:#FF7A00;font-weight:bold;font-size:18px}.old{color:#aaa;text-decoration:line-through;font-size:13px}
+.btn{display:block;text-align:center;background:#111;color:#fff;padding:11px;border-radius:10px;border:0;width:100%;cursor:pointer;margin-top:8px;font-weight:bold}
+.btn2{background:#25D366}.store{background:#FFF3E6;padding:16px;margin:16px;border-radius:16px;text-align:center}
+.store a{display:inline-block;background:#111;color:#fff;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:8px}
+footer{text-align:center;padding:22px;color:#888;font-size:13px}
+#cartBox{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:20}.sheet{background:#fff;max-width:480px;margin:40px auto;padding:18px;border-radius:20px;max-height:85vh;overflow:auto}
+.item{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #eee}
 </style>
 </head>
 <body>
-<header><b>سوقنا <span>Souqna</span></b><a href="#" style="color:#fff;text-decoration:none">سجل دخول</a></header>
-<div class="hero">
-<h1>كل اللي تحتاجه، في مكان واحد 🛍️</h1>
-<p>تسوق من متاجر الدمام والشرقية - توصيل سريع ودفع آمن</p>
-<div class="search"><input placeholder="دور على منتج... جوال، عباية، قهوة"><button>بحث</button></div>
+<header><b>سوقنا <span>Souqna</span></b><button class="cartBtn" onclick="openCart()">🛒 السلة (<span id="count">0</span>)</button></header>
+<div class="hero"><div>🇸🇦 توصيل لكل مناطق المملكة</div><h1>كل شي تحتاجه، من كل السعودية 🛍️</h1><p>الرياض • جدة • الدمام • مكة • المدينة • أبها • تبوك • حائل • جازان • نجران • الباحة • الجوف • القصيم</p></div>
+<div class="filters">
+<select id="city" onchange="render()"><option value="">كل المدن</option><option>الرياض</option><option>جدة</option><option>الدمام</option><option>مكة</option><option>المدينة</option><option>أبها</option><option>تبوك</option><option>حائل</option><option>القصيم</option><option>جازان</option><option>نجران</option><option>الباحة</option><option>الجوف</option></select>
+<select id="price" onchange="render()"><option value="">كل الأسعار</option><option value="0-100">أقل من 100 ر.س</option><option value="100-300">100 - 300 ر.س</option><option value="300-1000">300 - 1000 ر.س</option><option value="1000-99999">أكثر من 1000 ر.س</option></select>
+<input id="q" placeholder="🔍 دور على أي منتج..." oninput="render()">
 </div>
-<div class="cats"><div>📱 جوالات</div><div>👗 أزياء</div><div>🏠 بيت</div><div>☕ قهوة</div><div>💄 تجميل</div></div>
-<div class="grid">
-<div class="card"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"><div><b>جوال ذكي</b><p>جديد ومضمون</p><div class="price">1,899 ر.س</div><a class="btn" href="#">أضف للسلة</a></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"><div><b>ساعة أنيقة</b><p>جودة عالية</p><div class="price">349 ر.س</div><a class="btn" href="#">أضف للسلة</a></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"><div><b>حذاء رياضي</b><p>مريح وأصلي</p><div class="price">279 ر.س</div><a class="btn" href="#">أضف للسلة</a></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600"><div><b>قهوة مختصة</b><p>طازجة يوميا</p><div class="price">89 ر.س</div><a class="btn" href="#">أضف للسلة</a></div></div>
-</div>
-<footer>© 2026 سوقنا - Souqna | صنع بحب في الدمام</footer>
+<div class="cats" id="cats"></div>
+<div class="grid" id="grid"></div>
+<div class="store"><h2>عندك متجر؟ 🛒</h2><p>اعرض منتجاتك في سوقنا ووصل لكل السعودية - بدون عمولة أول شهر</p><a href="https://wa.me/966500000000?text=ابي افتح متجر في سوقنا">افتح متجرك مجانا</a></div>
+<div id="cartBox"><div class="sheet"><h3>سلة التسوق 🛒</h3><div id="items"></div><p><b>المجموع: <span id="total">0</span> ر.س</b> + توصيل حسب المدينة</p><input id="name" placeholder="اسمك" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ddd"><input id="addr" placeholder="المدينة + الحي + العنوان" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ddd"><button class="btn btn2" onclick="checkout()">اطلب عبر واتساب ✅</button><button class="btn" style="background:#eee;color:#111" onclick="closeCart()">إغلاق</button></div></div>
+<footer>© 2026 سوقنا Souqna | توصيل لجميع مناطق المملكة 🇸🇦 | الدفع عند الاستلام • مدى • فيزا • آبل باي</footer>
+<script>
+const CATS=["الكل","أزياء","تجميل","جوالات","إلكترونيات","البيت","قهوة وأكل","عطور","ساعات","أطفال","رياضة","سيارات"];
+const P=[
+{name:"عباية فاخرة سوداء",cat:"أزياء",city:"الرياض",price:289,old:450,img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600"},
+{name:"عطر عود ملكي",cat:"عطور",city:"جدة",price:199,old:320,img:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=600"},
+{name:"جوال ذكي جديد",cat:"جوالات",city:"الدمام",price:1899,old:2299,img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"},
+{name:"ساعة ذكية",cat:"إلكترونيات",city:"الرياض",price:449,old:650,img:"https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600"},
+{name:"مجموعة مكياج كاملة",cat:"تجميل",city:"مكة",price:159,old:240,img:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600"},
+{name:"قهوة مختصة 1 كيلو",cat:"قهوة وأكل",city:"المدينة",price:89,old:120,img:"https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600"},
+{name:"طقم كنب عصري",cat:"البيت",city:"الدمام",price:2499,old:3500,img:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600"},
+{name:"حذاء رياضي أصلي",cat:"رياضة",city:"أبها",price:279,old:400,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"},
+{name:"فستان سهرة",cat:"أزياء",city:"جدة",price:399,old:599,img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600"},
+{name:"سماعة بلوتوث",cat:"إلكترونيات",city:"تبوك",price:129,old:199,img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"},
+{name:"عسل سدر طبيعي",cat:"قهوة وأكل",city:"جازان",price:249,old:350,img:"https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=600"},
+{name:"لعبة أطفال تعليمية",cat:"أطفال",city:"القصيم",price:79,old:120,img:"https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=600"},
+{name:"شنطة يد جلد",cat:"أزياء",city:"حائل",price:189,old:280,img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600"},
+{name:"ماكينة قهوة",cat:"البيت",city:"الرياض",price:599,old:899,img:"https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=600"},
+{name:"عطر مسك",cat:"عطور",city:"المدينة",price:119,old:180,img:"https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600"},
+{name:"نظارة شمسية",cat:"أزياء",city:"جدة",price:99,old:170,img:"https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600"},
+{name:"كريم عناية بالبشرة",cat:"تجميل",city:"نجران",price:69,old:110,img:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600"},
+{name:"حامل جوال للسيارة",cat:"سيارات",city:"الباحة",price:45,old:75,img:"https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=600"},
+{name:"سجادة صلاة فاخرة",cat:"البيت",city:"مكة",price:89,old:140,img:"https://images.unsplash.com/photo-1600166898405-da9535204843?w=600"},
+{name:"تيشيرت قطن",cat:"أزياء",city:"الجوف",price:59,old:95,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"},
+];
+let cur="الكل", cart=[];
+document.getElementById("cats").innerHTML=CATS.map(c=>`<button class="${c==='الكل'?'on':''}" onclick="setCat(this,'${c}')">${c}</button>`).join("");
+function setCat(b,c){cur=c;document.querySelectorAll(".cats button").forEach(x=>x.classList.remove("on"));b.classList.add("on");render()}
+function render(){
+ let q=document.getElementById("q").value||"", city=document.getElementById("city").value, pr=document.getElementById("price").value;
+ let list=P.filter(p=>(cur==="الكل"||p.cat===cur)&&(!city||p.city===city)&&p.name.includes(q));
+ if(pr){let[a,b]=pr.split("-").map(Number);list=list.filter(p=>p.price>=a&&p.price<=b)}
+ document.getElementById("grid").innerHTML=list.map((p,i)=>`<div class="card"><img src="${p.img}"><div><div class="tag">${p.cat} • ${p.city} 📍</div><b>${p.name}</b><div><span class="price">${p.price} ر.س</span> <span class="old">${p.old} ر.س</span></div><button class="btn" onclick="add(${P.indexOf(p)})">أضف للسلة 🛒</button></div></div>`).join("")||"<p style='grid-column:1/-1;text-align:center'>ما فيه نتائج، جربي مدينة أو قسم ثاني</p>";
+}
+function add(i){cart.push(P[i]);document.getElementById("count").innerText=cart.length;alert("تمت الإضافة ✅")}
+function openCart(){document.getElementById("cartBox").style.display="block";let t=0;document.getElementById("items").innerHTML=cart.map((p,idx)=>{t+=p.price;return `<div class="item"><span>${p.name} - ${p.city}</span><b>${p.price} ر.س</b></div>`}).join("")||"السلة فاضية";document.getElementById("total").innerText=t}
+function closeCart(){document.getElementById("cartBox").style.display="none"}
+function checkout(){let n=document.getElementById("name").value,a=document.getElementById("addr").value;if(!cart.length)return alert("السلة فاضية");let txt="طلب جديد من سوقنا%0A%0A"+cart.map(p=>"- "+p.name+" - "+p.price+" ر.س").join("%0A")+"%0A%0Aالاسم: "+n+"%0Aالعنوان: "+a;window.open("https://wa.me/966500000000?text="+txt)}
+render();
+</script>
 </body>
-</html> 
+</html>
